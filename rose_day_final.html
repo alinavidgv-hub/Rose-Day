@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Rose Day 🌹</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Fredoka:wght@400;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rose-red: #FF1744;
+            --soft-pink: #FFE5EC;
+            --deep-rose: #C2185B;
+            --cream: #FFF8F0;
+            --text: #5A4A4A;
+            --gold: #FFD700;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #FFF0F5 0%, #FFE5EC 50%, #FFB6C1 100%);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .petals-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            font-size: 25px;
+            animation: petalFall 12s infinite;
+            opacity: 0;
+        }
+
+        @keyframes petalFall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+            margin: 0 auto;
+        }
+
+        .title-section {
+            text-align: center;
+            padding: 80px 20px;
+            animation: fadeInDown 1.5s ease-out;
+            position: relative;
+        }
+
+        .title-section::before {
+            content: '🌹';
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            font-size: 3rem;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.7;
+            filter: drop-shadow(0 5px 15px rgba(255, 23, 68, 0.3));
+        }
+
+        .title-section::after {
+            content: '🌹';
+            position: absolute;
+            top: 20px;
+            right: 10%;
+            font-size: 3rem;
+            animation: float 6s ease-in-out infinite 1s;
+            opacity: 0.7;
+            filter: drop-shadow(0 5px 15px rgba(255, 23, 68, 0.3));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .title-section h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3.5rem, 10vw, 7rem);
+            color: var(--rose-red);
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(255, 23, 68, 0.3), 0 0 30px rgba(255, 23, 68, 0.2);
+            line-height: 1.2;
+            animation: titleGlow 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        .title-section h1::before {
+            content: '💕';
+            position: absolute;
+            left: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2.5rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .title-section h1::after {
+            content: '💕';
+            position: absolute;
+            right: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2.5rem;
+            animation: pulse 2s ease-in-out infinite 0.5s;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 3px 3px 6px rgba(255, 23, 68, 0.3), 0 0 30px rgba(255, 23, 68, 0.2); }
+            50% { text-shadow: 3px 3px 6px rgba(255, 23, 68, 0.5), 0 0 40px rgba(255, 23, 68, 0.4); }
+        }
+
+        .title-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--deep-rose);
+            font-weight: 600;
+            animation: fadeIn 2s ease-out 0.5s both;
+            position: relative;
+            display: inline-block;
+        }
+
+        .title-section h2::after {
+            content: '~';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            color: var(--rose-red);
+            opacity: 0.6;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .gift-section {
+            text-align: center;
+            margin: 60px 0;
+            animation: fadeIn 2s ease-out 1s both;
+        }
+
+        .gift-section.hidden {
+            display: none;
+        }
+
+        .gift-label {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            color: var(--deep-rose);
+            margin-bottom: 30px;
+            font-style: italic;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .gift-button {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+            padding: 25px 60px;
+            background: linear-gradient(135deg, var(--rose-red) 0%, var(--deep-rose) 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(255, 23, 68, 0.4), 0 0 20px rgba(255, 23, 68, 0.3);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+            animation: buttonFloat 3s ease-in-out infinite;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        @keyframes buttonFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .gift-button .heart-center {
+            font-size: 1.8rem;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        .gift-button:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 23, 68, 0.6), 0 0 30px rgba(255, 23, 68, 0.5);
+        }
+
+        .gift-button:active {
+            transform: scale(1.05);
+        }
+
+        .envelope-section {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .envelope-section.show {
+            display: block;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope-container {
+            width: 300px;
+            height: 200px;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .envelope-body {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #FFE5EC 0%, #FFB6C1 100%);
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(255, 23, 68, 0.3);
+            border: 3px solid var(--rose-red);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(135deg, var(--rose-red) 0%, var(--deep-rose) 100%);
+            transform-origin: top center;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            z-index: 10;
+            box-shadow: 0 10px 30px rgba(255, 23, 68, 0.4);
+        }
+
+        .envelope-wrapper.opened .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-instruction {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--deep-rose);
+            margin-top: 40px;
+            font-style: italic;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .envelope-wrapper.opened ~ .envelope-instruction {
+            display: none;
+        }
+
+        /* Letter Section - stays in flow */
+        .letter-section {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .letter-section.show {
+            display: block;
+        }
+
+        .letter-image-container {
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .letter-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .gift-button-below-letter {
+            margin-top: 40px;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.05); }
+        }
+
+        .bouquet-section {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+            animation: bouquetAppear 2s ease-out;
+        }
+
+        .bouquet-section.show {
+            display: block;
+        }
+
+        @keyframes bouquetAppear {
+            from { opacity: 0; transform: translateY(100px) scale(0.5); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .bouquet-container {
+            position: relative;
+            display: inline-block;
+            margin: 40px 0;
+        }
+
+        .bouquet-svg {
+            width: clamp(280px, 80vw, 550px);
+            height: auto;
+            filter: drop-shadow(0 20px 50px rgba(255, 23, 68, 0.4));
+            animation: bouquetFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes bouquetFloat {
+            0%, 100% { transform: translateY(0) rotate(-1deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+        }
+
+        .sparkles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 2rem;
+            animation: sparkleTwinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkleTwinkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        .bouquet-message {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            color: var(--rose-red);
+            margin-top: 30px;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+
+        .bouquet-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            color: var(--deep-rose);
+            margin-top: 20px;
+            font-style: italic;
+            animation: fadeIn 1s ease-out 1s both;
+        }
+
+        .final-signature {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .final-signature.show {
+            display: block;
+        }
+
+        .signature-card {
+            background: white;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            border: 3px solid var(--soft-pink);
+            position: relative;
+        }
+
+        .signature-card::before {
+            content: '💖';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3.5rem;
+            filter: drop-shadow(0 5px 15px rgba(255, 23, 68, 0.3));
+        }
+
+        .signature-message {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+            color: var(--deep-rose);
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .signature-from {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--text);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .signature-name-final {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            color: var(--rose-red);
+            font-weight: 700;
+        }
+
+        .audio-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: none;
+        }
+
+        .audio-container.show {
+            display: block;
+            animation: slideInRight 0.5s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .audio-controls {
+            background: linear-gradient(135deg, var(--rose-red) 0%, var(--deep-rose) 100%);
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 8px 25px rgba(255, 23, 68, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .audio-btn {
+            background: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .audio-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .audio-btn:active {
+            transform: scale(0.95);
+        }
+
+        .audio-label {
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Optimizations */
+        @media (max-width: 768px) {
+            .title-section { padding: 60px 15px; }
+            .title-section::before { left: 5%; font-size: 2.5rem; }
+            .title-section::after { right: 5%; font-size: 2.5rem; }
+            .title-section h1::before, .title-section h1::after { display: none; }
+            .gift-button { font-size: 1.3rem; padding: 20px 45px; }
+            .gift-button .heart-center { font-size: 1.5rem; }
+            .envelope-container { width: 260px; height: 173px; }
+            .envelope-instruction { font-size: 1.2rem; }
+            .letter-image-container { max-width: 95%; }
+            .signature-card { padding: 40px 25px; }
+            .signature-message { font-size: 1.5rem; }
+            .bouquet-svg { width: clamp(260px, 85vw, 450px); }
+            .audio-container { bottom: 10px; right: 10px; }
+            .audio-controls { padding: 12px 20px; }
+            .audio-btn { width: 40px; height: 40px; font-size: 1rem; }
+            .audio-label { font-size: 0.85rem; }
+        }
+
+        @media (max-width: 480px) {
+            .title-section { padding: 50px 10px; }
+            .envelope-container { width: 240px; height: 160px; }
+            .envelope-instruction { font-size: 1.1rem; margin-top: 30px; }
+            .letter-image-container { max-width: 100%; padding: 0 10px; }
+            .bouquet-svg { width: clamp(240px, 90vw, 380px); }
+            .signature-card::before { font-size: 2.5rem; top: -20px; }
+            .signature-card { padding: 35px 20px; }
+            body { font-size: 14px; }
+        }
+
+        @media (max-width: 360px) {
+            .envelope-container { width: 220px; height: 147px; }
+            .gift-button { font-size: 1.2rem; padding: 18px 40px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="petals-bg" id="petalsBg"></div>
+
+    <div class="audio-container" id="audioContainer">
+        <audio id="bgMusic" loop>
+            <source src="song1.mp3" type="audio/mpeg">
+        </audio>
+        <div class="audio-controls">
+            <button class="audio-btn" id="playPauseBtn" onclick="toggleMusic()">▶️</button>
+            <span class="audio-label">Music 🎵</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <section class="title-section">
+            <h1>Happy Rose Day</h1>
+            <h2>Meri Jaan 💖</h2>
+        </section>
+
+        <section class="gift-section" id="giftSection">
+            <p class="gift-label">For You 💝</p>
+            <button class="gift-button" onclick="openGift()">
+                <span class="heart-center">❤️</span>
+                <span>Click Here</span>
+            </button>
+        </section>
+
+        <section class="envelope-section" id="envelopeSection">
+            <div class="envelope-wrapper" id="envelopeWrapper" onclick="openEnvelope()">
+                <div class="envelope-container">
+                    <div class="envelope-body">
+                        <div class="envelope-flap"></div>
+                    </div>
+                </div>
+            </div>
+            <p class="envelope-instruction">Click the envelope to open 💌</p>
+        </section>
+
+        <section class="letter-section" id="letterSection">
+            <div class="letter-image-container">
+                <img src="your_rose_image.png" alt="Rose Day Letter" class="letter-image">
+            </div>
+            <div class="gift-button-below-letter">
+                <button class="gift-button" onclick="showBouquet()">
+                    <span class="heart-center">🎁</span>
+                    <span>See Your Gift</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="bouquet-section" id="bouquetSection">
+            <div class="bouquet-container">
+                <svg class="bouquet-svg" viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+                    <!-- White Paper Wrapping -->
+                    <path d="M80 420 L80 550 Q80 580 110 580 L290 580 Q320 580 320 550 L320 420 Q320 390 290 380 L110 380 Q80 390 80 420 Z" 
+                          fill="#FFFFFF" stroke="#D0D0D0" stroke-width="2" opacity="0.95"/>
+                    
+                    <!-- Paper texture lines -->
+                    <line x1="90" y1="400" x2="310" y2="400" stroke="#F0F0F0" stroke-width="1" opacity="0.5"/>
+                    <line x1="90" y1="430" x2="310" y2="430" stroke="#F0F0F0" stroke-width="1" opacity="0.5"/>
+                    <line x1="90" y1="460" x2="310" y2="460" stroke="#F0F0F0" stroke-width="1" opacity="0.5"/>
+                    
+                    <!-- Red Ribbon Band -->
+                    <ellipse cx="200" cy="470" rx="100" ry="18" fill="#D32F2F" opacity="0.9"/>
+                    <ellipse cx="200" cy="468" rx="100" ry="16" fill="#E53935" opacity="0.8"/>
+                    <ellipse cx="200" cy="466" rx="100" ry="14" fill="#F44336" opacity="0.7"/>
+                    
+                    <!-- Ribbon Bow Left -->
+                    <ellipse cx="160" cy="470" rx="30" ry="18" fill="#D32F2F" transform="rotate(-35 160 470)"/>
+                    <ellipse cx="158" cy="468" rx="28" ry="16" fill="#E53935" transform="rotate(-35 158 468)"/>
+                    
+                    <!-- Ribbon Bow Right -->
+                    <ellipse cx="240" cy="470" rx="30" ry="18" fill="#D32F2F" transform="rotate(35 240 470)"/>
+                    <ellipse cx="242" cy="468" rx="28" ry="16" fill="#E53935" transform="rotate(35 242 468)"/>
+                    
+                    <!-- Ribbon center knot -->
+                    <circle cx="200" cy="470" r="12" fill="#B71C1C"/>
+                    <circle cx="200" cy="468" r="10" fill="#C62828"/>
+                    
+                    <!-- Ribbon tails -->
+                    <path d="M140 475 L120 490 L125 495 L145 480 Z" fill="#D32F2F" opacity="0.8"/>
+                    <path d="M260 475 L280 490 L275 495 L255 480 Z" fill="#D32F2F" opacity="0.8"/>
+                    
+                    <!-- Green Stems -->
+                    <g class="stems">
+                        <rect x="145" y="280" width="8" height="150" fill="#2E7D32" rx="4"/>
+                        <rect x="175" y="270" width="8" height="160" fill="#388E3C" rx="4"/>
+                        <rect x="205" y="265" width="8" height="165" fill="#43A047" rx="4"/>
+                        <rect x="235" y="275" width="8" height="155" fill="#2E7D32" rx="4"/>
+                        <rect x="265" y="285" width="8" height="145" fill="#388E3C" rx="4"/>
+                        <rect x="125" y="290" width="7" height="140" fill="#2E7D32" rx="3"/>
+                        <rect x="195" y="260" width="7" height="170" fill="#43A047" rx="3"/>
+                        <rect x="255" y="280" width="7" height="150" fill="#388E3C" rx="3"/>
+                        <rect x="165" y="275" width="7" height="155" fill="#2E7D32" rx="3"/>
+                        <rect x="225" y="270" width="7" height="160" fill="#43A047" rx="3"/>
+                    </g>
+                    
+                    <!-- Leaves -->
+                    <g class="leaves">
+                        <ellipse cx="120" cy="350" rx="15" ry="25" fill="#2E7D32" transform="rotate(-40 120 350)" opacity="0.9"/>
+                        <ellipse cx="285" cy="345" rx="15" ry="25" fill="#388E3C" transform="rotate(40 285 345)" opacity="0.9"/>
+                        <ellipse cx="150" cy="330" rx="12" ry="22" fill="#43A047" transform="rotate(-35 150 330)" opacity="0.85"/>
+                        <ellipse cx="270" cy="340" rx="12" ry="22" fill="#2E7D32" transform="rotate(35 270 340)" opacity="0.85"/>
+                        <ellipse cx="180" cy="315" rx="14" ry="24" fill="#388E3C" transform="rotate(-30 180 315)" opacity="0.9"/>
+                        <ellipse cx="240" cy="320" rx="14" ry="24" fill="#43A047" transform="rotate(30 240 320)" opacity="0.9"/>
+                    </g>
+                    
+                    <!-- Red Tulips - Back Row -->
+                    <g class="tulips-back">
+                        <ellipse cx="145" cy="260" rx="22" ry="35" fill="#B71C1C"/>
+                        <ellipse cx="140" cy="255" rx="18" ry="30" fill="#C62828"/>
+                        <ellipse cx="150" cy="255" rx="18" ry="30" fill="#C62828"/>
+                        <ellipse cx="145" cy="250" rx="15" ry="25" fill="#D32F2F"/>
+                        
+                        <ellipse cx="205" cy="245" rx="24" ry="38" fill="#B71C1C"/>
+                        <ellipse cx="200" cy="240" rx="20" ry="33" fill="#C62828"/>
+                        <ellipse cx="210" cy="240" rx="20" ry="33" fill="#C62828"/>
+                        <ellipse cx="205" cy="235" rx="17" ry="28" fill="#D32F2F"/>
+                        
+                        <ellipse cx="265" cy="265" rx="22" ry="35" fill="#B71C1C"/>
+                        <ellipse cx="260" cy="260" rx="18" ry="30" fill="#C62828"/>
+                        <ellipse cx="270" cy="260" rx="18" ry="30" fill="#C62828"/>
+                        <ellipse cx="265" cy="255" rx="15" ry="25" fill="#D32F2F"/>
+                    </g>
+                    
+                    <!-- Red Tulips - Middle Row -->
+                    <g class="tulips-middle">
+                        <ellipse cx="175" cy="250" rx="24" ry="38" fill="#B71C1C"/>
+                        <ellipse cx="170" cy="245" rx="20" ry="33" fill="#C62828"/>
+                        <ellipse cx="180" cy="245" rx="20" ry="33" fill="#C62828"/>
+                        <ellipse cx="175" cy="240" rx="17" ry="28" fill="#D32F2F"/>
+                        <ellipse cx="175" cy="235" rx="14" ry="23" fill="#E53935"/>
+                        
+                        <ellipse cx="235" cy="255" rx="24" ry="38" fill="#B71C1C"/>
+                        <ellipse cx="230" cy="250" rx="20" ry="33" fill="#C62828"/>
+                        <ellipse cx="240" cy="250" rx="20" ry="33" fill="#C62828"/>
+                        <ellipse cx="235" cy="245" rx="17" ry="28" fill="#D32F2F"/>
+                        <ellipse cx="235" cy="240" rx="14" ry="23" fill="#E53935"/>
+                        
+                        <ellipse cx="125" cy="270" rx="22" ry="35" fill="#B71C1C"/>
+                        <ellipse cx="120" cy="265" rx="18" ry="30" fill="#C62828"/>
+                        <ellipse cx="130" cy="265" rx="18" ry="30" fill="#C62828"/>
+                        <ellipse cx="125" cy="260" rx="15" ry="25" fill="#D32F2F"/>
+                    </g>
+                    
+                    <!-- Red Tulips - Front Row -->
+                    <g class="tulips-front">
+                        <ellipse cx="200" cy="280" rx="28" ry="45" fill="#B71C1C"/>
+                        <ellipse cx="194" cy="275" rx="24" ry="40" fill="#C62828"/>
+                        <ellipse cx="206" cy="275" rx="24" ry="40" fill="#C62828"/>
+                        <ellipse cx="200" cy="270" rx="21" ry="35" fill="#D32F2F"/>
+                        <ellipse cx="200" cy="265" rx="18" ry="30" fill="#E53935"/>
+                        <ellipse cx="200" cy="260" rx="15" ry="25" fill="#F44336"/>
+                        
+                        <ellipse cx="160" cy="290" rx="26" ry="42" fill="#B71C1C"/>
+                        <ellipse cx="155" cy="285" rx="22" ry="37" fill="#C62828"/>
+                        <ellipse cx="165" cy="285" rx="22" ry="37" fill="#C62828"/>
+                        <ellipse cx="160" cy="280" rx="19" ry="32" fill="#D32F2F"/>
+                        <ellipse cx="160" cy="275" rx="16" ry="27" fill="#E53935"/>
+                        
+                        <ellipse cx="240" cy="290" rx="26" ry="42" fill="#B71C1C"/>
+                        <ellipse cx="235" cy="285" rx="22" ry="37" fill="#C62828"/>
+                        <ellipse cx="245" cy="285" rx="22" ry="37" fill="#C62828"/>
+                        <ellipse cx="240" cy="280" rx="19" ry="32" fill="#D32F2F"/>
+                        <ellipse cx="240" cy="275" rx="16" ry="27" fill="#E53935"/>
+                        
+                        <ellipse cx="280" cy="300" rx="24" ry="38" fill="#B71C1C"/>
+                        <ellipse cx="275" cy="295" rx="20" ry="33" fill="#C62828"/>
+                        <ellipse cx="285" cy="295" rx="20" ry="33" fill="#C62828"/>
+                        <ellipse cx="280" cy="290" rx="17" ry="28" fill="#D32F2F"/>
+                    </g>
+                    
+                    <!-- Highlights -->
+                    <g class="highlights">
+                        <ellipse cx="198" cy="255" rx="8" ry="12" fill="white" opacity="0.3"/>
+                        <ellipse cx="158" cy="275" rx="7" ry="11" fill="white" opacity="0.25"/>
+                        <ellipse cx="238" cy="275" rx="7" ry="11" fill="white" opacity="0.25"/>
+                        <ellipse cx="173" cy="235" rx="6" ry="10" fill="white" opacity="0.2"/>
+                        <ellipse cx="233" cy="240" rx="6" ry="10" fill="white" opacity="0.2"/>
+                    </g>
+                </svg>
+                
+                <div class="sparkles">
+                    <span class="sparkle" style="top: 5%; left: 10%; animation-delay: 0s;">✨</span>
+                    <span class="sparkle" style="top: 10%; right: 15%; animation-delay: 0.3s;">💫</span>
+                    <span class="sparkle" style="top: 20%; left: 20%; animation-delay: 0.6s;">⭐</span>
+                    <span class="sparkle" style="top: 25%; right: 10%; animation-delay: 0.9s;">✨</span>
+                    <span class="sparkle" style="top: 40%; left: 5%; animation-delay: 0.4s;">🌟</span>
+                    <span class="sparkle" style="top: 45%; right: 5%; animation-delay: 0.7s;">💫</span>
+                    <span class="sparkle" style="bottom: 30%; left: 15%; animation-delay: 0.2s;">💖</span>
+                    <span class="sparkle" style="bottom: 25%; right: 12%; animation-delay: 0.5s;">💕</span>
+                </div>
+            </div>
+            
+            <p class="bouquet-message">A Bouquet of Red Tulips For You! 🌷</p>
+            <p class="bouquet-subtitle">May our love bloom forever like these beautiful flowers 💕</p>
+        </section>
+
+        <section class="final-signature" id="finalSignature">
+            <div class="signature-card">
+                <p class="signature-message">
+                    With all my heart and soul,<br>
+                    Happy Rose Day my love! 🌹
+                </p>
+                <p class="signature-from">From,</p>
+                <p class="signature-name-final">Ali</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function createPetals() {
+            const container = document.getElementById('petalsBg');
+            const petals = ['🌹', '🌺', '🌸', '🏵️', '💮'];
+            
+            setInterval(() => {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.textContent = petals[Math.floor(Math.random() * petals.length)];
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDuration = (Math.random() * 5 + 8) + 's';
+                petal.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(petal);
+                
+                setTimeout(() => petal.remove(), 15000);
+            }, 800);
+        }
+
+        createPetals();
+
+        function openGift() {
+            document.getElementById('giftSection').classList.add('hidden');
+            document.getElementById('envelopeSection').classList.add('show');
+            
+            // Start music
+            const audio = document.getElementById('bgMusic');
+            const audioContainer = document.getElementById('audioContainer');
+            
+            audio.play().then(() => {
+                audioContainer.classList.add('show');
+                document.getElementById('playPauseBtn').textContent = '⏸️';
+            }).catch(error => {
+                console.log("Audio autoplay prevented:", error);
+                audioContainer.classList.add('show');
+            });
+            
+            setTimeout(() => {
+                document.getElementById('envelopeSection').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            }, 300);
+            
+            createSparkles();
+        }
+
+        function openEnvelope() {
+            const wrapper = document.getElementById('envelopeWrapper');
+            
+            if (!wrapper.classList.contains('opened')) {
+                wrapper.classList.add('opened');
+                createSparkles();
+                
+                // Show letter section after envelope opens
+                setTimeout(() => {
+                    document.getElementById('letterSection').classList.add('show');
+                    
+                    setTimeout(() => {
+                        document.getElementById('letterSection').scrollIntoView({ 
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }, 300);
+                }, 800);
+            }
+        }
+
+        function showBouquet() {
+            // Show bouquet section (letter stays visible)
+            document.getElementById('bouquetSection').classList.add('show');
+            
+            createRoseConfetti();
+            
+            setTimeout(() => {
+                document.getElementById('bouquetSection').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            }, 300);
+
+            setTimeout(() => {
+                document.getElementById('finalSignature').classList.add('show');
+                
+                setTimeout(() => {
+                    document.getElementById('finalSignature').scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                }, 500);
+            }, 3000);
+        }
+
+        function toggleMusic() {
+            const audio = document.getElementById('bgMusic');
+            const btn = document.getElementById('playPauseBtn');
+            
+            if (audio.paused) {
+                audio.play();
+                btn.textContent = '⏸️';
+            } else {
+                audio.pause();
+                btn.textContent = '▶️';
+            }
+        }
+
+        function createSparkles() {
+            const sparkles = ['✨', '💫', '⭐', '🌟', '💖', '💕'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.style.position = 'fixed';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.style.fontSize = '2rem';
+                    sparkle.style.zIndex = '1000';
+                    sparkle.style.pointerEvents = 'none';
+                    sparkle.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+                    sparkle.style.animation = 'fadeIn 0.5s ease-out, fadeOut 0.5s ease-out 1.5s forwards';
+                    
+                    document.body.appendChild(sparkle);
+                    
+                    setTimeout(() => sparkle.remove(), 2000);
+                }, i * 100);
+            }
+        }
+
+        function createRoseConfetti() {
+            const roses = ['🌹', '🌺', '🌸', '💐', '🏵️', '🌷'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-50px';
+                    confetti.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    confetti.style.zIndex = '999';
+                    confetti.style.pointerEvents = 'none';
+                    confetti.textContent = roses[Math.floor(Math.random() * roses.length)];
+                    confetti.style.animation = `confettiFall ${Math.random() * 3 + 3}s linear forwards`;
+                    
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 6000);
+                }, i * 50);
+            }
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                to {
+                    opacity: 0;
+                    transform: scale(0.5);
+                }
+            }
+            
+            @keyframes confettiFall {
+                to {
+                    top: 100vh;
+                    transform: rotate(720deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
